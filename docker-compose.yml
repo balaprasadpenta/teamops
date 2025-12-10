@@ -1,0 +1,32 @@
+services:
+  backend:
+    build: ./backend
+    container_name: teamops-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    depends_on:
+      - db
+      - redis
+
+  frontend:
+    build: ./frontend
+    container_name: teamops-frontend
+    ports:
+      - "5173:5173"
+
+  db:
+    image: postgres:15
+    container_name: teamops-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+  redis:
+    image: redis:7
+    container_name: teamops-redis
+    ports:
+      - "6379:6379"
