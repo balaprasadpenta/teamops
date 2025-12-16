@@ -9,5 +9,9 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "workspaces": [
+    "backend",
+    "frontend",
+    "packages/*"
+  ]
 }
